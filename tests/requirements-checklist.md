@@ -1,0 +1,26 @@
+# Requirements checklist (blueprint mapping)
+
+- [x] Vanilla HTML/CSS/ES module JavaScript architecture — `index.html`, `css/`, `js/`
+- [x] Responsive landing page and shared app shell/navigation — `index.html`, `css/`
+- [x] Supabase browser client configuration template — `js/config.example.js`, `js/database.js`
+- [x] Email/password sign-up, sign-in, sign-out, password recovery integration — `js/auth.js`, `js/app.js`
+- [x] Profile/currency/locale/time-zone preference UI — `js/app.js`, `supabase/migrations/0001_billwise_core.sql`
+- [x] Bill create/edit/archive UI and database operations — `js/app.js`, `js/database.js`
+- [x] Separate bill definitions and occurrences — Supabase migration
+- [x] Transactional full/partial payment RPC, currency check, idempotency key — Supabase migration, payment handler in `js/app.js`
+- [x] Dashboard, bill list, calendar/agenda fallback, payment history, reports, reminders, settings, About — `js/app.js`
+- [x] CSV payment export and JSON account-data export — `js/app.js`
+- [x] PWA manifest, install prompt, service worker and safe static-shell caching — `manifest.webmanifest`, `service-worker.js`
+- [x] User ownership policies for private tables — Supabase migration
+- [x] Creator credit and portfolio link — `about.html`, app About view
+- [x] Documented setup and deployment — `README.md`, `DEPLOYMENT.md`
+- [x] Basic monetary/date business-logic regression tests — `tests/business-logic.test.mjs`
+- [ ] Connect real Supabase credentials and verify auth/database operations
+- [ ] Automated cross-user RLS tests using at least two real Supabase accounts
+- [ ] Finish and schedule recurring occurrence generation; review future schedule edits
+- [ ] Generate reminder jobs for all cycles and reconcile channel preferences/quiet hours
+- [ ] Add concurrency-safe reminder claim RPC and deploy scheduled worker
+- [ ] Configure and verify email provider and Web Push/VAPID
+- [ ] Add account deletion workflow and market-appropriate privacy/terms pages
+- [ ] Verify backup/restore, monitoring, incident response and production rollback
+- [ ] Browser/device end-to-end and accessibility QA at 320px through wide desktop

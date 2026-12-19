@@ -1,0 +1,12 @@
+{
+  "name": "billwise-pwa",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check js/app.js && node --check js/database.js && node --check js/auth.js && node --check js/utils.js && node --check js/theme.js && node --check js/ui.js && node --check js/icons.js && node --check js/theme-init.js && node --check js/pwa.js && node --check js/notifications.js && node --check js/admin.js && node --check js/version.js",
+    "release": "node scripts/bump-version.mjs",
+    "vapid": "node scripts/generate-vapid-keys.mjs"
+  }
+}

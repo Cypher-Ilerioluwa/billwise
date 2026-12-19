@@ -1,0 +1,51 @@
+/* ===== BillWise design tokens =====
+   Theme is controlled by <html data-theme="light|dark"> (resolved) and data-theme-pref="light|dark|system".
+   js/theme-init.js sets these before first paint; js/theme.js changes them at runtime. */
+:root{
+  color-scheme:light;
+  /* brand */
+  --forest:#17352d;--forest-2:#234b3e;--emerald:#16845b;--emerald-soft:#e6f3eb;
+  --amber:#d9a441;--amber-soft:#fbf2df;--red:#b42318;--red-soft:#fff0ed;
+  /* surfaces */
+  --canvas:#f5f7f4;--surface:#fff;--white:#fff;--surface-2:#f6f8f4;--surface-hover:#f1f3ee;--cream:#f1f2eb;--cream-dark:#e3e7de;
+  /* text */
+  --ink:#202d27;--muted:#77827a;--muted-2:#6c786f;--faint:#9aa39a;--label:#3f5045;--heading:#17352d;
+  /* lines */
+  --line:#e4e9e2;--line-soft:#edf0eb;--line-strong:#cbd5ca;--input-border:#dfe6dd;
+  /* actions */
+  --primary:#17352d;--primary-hover:#234b3e;--on-primary:#fff;--danger:#b42318;--danger-hover:#9a1d13;
+  /* tints & status */
+  --tint:#edf4ed;--tint-strong:#e9f2eb;--track:#edf1eb;
+  --ok-fg:#24774e;--ok-bg:#e7f5eb;--warn-fg:#93630c;--warn-bg:#fff3d9;--bad-fg:#b42318;--bad-bg:#fff0ed;
+  --purple-fg:#6d5da1;--purple-bg:#f0edfa;--blue-fg:#536c9e;--blue-bg:#eaf0fb;--pink-fg:#a74b70;--pink-bg:#faeaf0;
+  --neutral-fg:#5e745f;--neutral-bg:#eff4ed;
+  /* toasts / hero */
+  --toast-bg:#17352d;--toast-fg:#fff;--toast-error:#8d241c;--toast-info:#354d42;--toast-ring:transparent;
+  --hero-a:#17352d;--hero-b:#237457;
+  /* effects */
+  --focus:#79bca0;--accent-border:#5b9a79;--ring:#16845b26;--brand-accent:#a8d5b6;
+  --shadow-color:#17352d14;--scrim:#12251d88;
+  --shadow:0 12px 36px rgba(25,54,42,.07);--shadow-sm:0 1px 2px rgba(25,54,42,.06),0 2px 8px rgba(25,54,42,.04);--shadow-lg:0 24px 60px -12px rgba(25,54,42,.22);
+  /* shape & type */
+  --radius:16px;--radius-lg:24px;--font:'DM Sans',sans-serif;--display:'Manrope',sans-serif;--sidebar:252px;
+  /* motion */
+  --ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --forest:#ecf5f0;--forest-2:#fff;--emerald:#3fbf8a;--emerald-soft:#12302a;
+  --amber:#e3b04f;--amber-soft:#2d2512;--red:#f2756a;--red-soft:#34191b;
+  --canvas:#0d1311;--surface:#141c19;--white:#141c19;--surface-2:#182320;--surface-hover:#1e2b27;--cream:#1e2b27;--cream-dark:#2a3a35;
+  --ink:#e4ece8;--muted:#8d9b94;--muted-2:#9aa8a1;--faint:#6a7c74;--label:#b8c7bf;--heading:#ecf5f0;
+  --line:#243029;--line-soft:#1d2824;--line-strong:#34453d;--input-border:#2c3b34;
+  --primary:#167a55;--primary-hover:#198a60;--on-primary:#fff;--danger:#c4372b;--danger-hover:#d4443a;
+  --tint:#182a23;--tint-strong:#1c3329;--track:#26332d;
+  --ok-fg:#5fd39a;--ok-bg:#123325;--warn-fg:#e9b955;--warn-bg:#33290f;--bad-fg:#f48a80;--bad-bg:#3a1b1c;
+  --purple-fg:#b3a5ee;--purple-bg:#25203f;--blue-fg:#8fb0ee;--blue-bg:#1a2640;--pink-fg:#ec92b3;--pink-bg:#3a1c29;
+  --neutral-fg:#9bb6a3;--neutral-bg:#1b2823;
+  --toast-bg:#1c2925;--toast-fg:#e8f1ec;--toast-error:#3a1b1c;--toast-info:#1c2925;--toast-ring:#ffffff1a;
+  --hero-a:#12342a;--hero-b:#17684a;
+  --focus:#5bd0a0;--accent-border:#2fa371;--ring:#3fbf8a38;--brand-accent:#a8d5b6;
+  --shadow-color:#00000066;--scrim:#040a08b8;
+  --shadow:0 12px 36px rgba(0,0,0,.35);--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.25);--shadow-lg:0 24px 60px -12px rgba(0,0,0,.6);
+}

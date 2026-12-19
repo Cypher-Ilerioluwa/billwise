@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { addRecurrence, toMinorUnits, fromMinorUnits, dueStatus } from '../js/utils.js';
+import { validatePayment, validateBill } from '../js/validation.js';
+test('money uses currency fractional digits without float persistence',()=>{assert.equal(toMinorUnits('10.25','USD'),1025);assert.equal(toMinorUnits('120','JPY'),120);assert.equal(toMinorUnits('1.234','KWD'),1234);assert.equal(fromMinorUnits(1234,'KWD'),1.234);});
+test('monthly recurrence clamps day 31 to final day in shorter month',()=>{assert.equal(addRecurrence('2026-01-31','monthly'),'2026-02-28');});
+test('monthly recurrence preserves leap day where possible',()=>{assert.equal(addRecurrence('2024-01-31','monthly'),'2024-02-29');});
+test('weekly, quarterly and yearly recurrence advance by expected periods',()=>{assert.equal(addRecurrence('2026-10-15','weekly'),'2026-10-22');assert.equal(addRecurrence('2026-10-31','quarterly'),'2027-01-31');assert.equal(addRecurrence('2024-02-29','yearly'),'2025-02-28');});
+test('partial payments cannot exceed expected amount',()=>{assert.equal(validatePayment({amount_minor:3000,expected_minor:5000,paid_minor:2000}).valid,true);assert.equal(validatePayment({amount_minor:3001,expected_minor:5000,paid_minor:2000}).valid,false);});
+test('status derives overdue, due soon, partial and paid states',()=>{assert.equal(dueStatus('2000-01-01'),'overdue');assert.equal(dueStatus('2099-01-01','upcoming',1,100),'partial');assert.equal(dueStatus('2099-01-01','upcoming',100,100),'paid');});
+test('bill validation rejects malformed currency and zero amount',()=>{assert.equal(validateBill({title:'Internet',category:'Utilities',due_date:'2026-10-20',currency_code:'USD',expected_minor:100,timezone:'UTC'}).valid,true);assert.equal(validateBill({title:'',category:'',due_date:'bad',currency_code:'US',expected_minor:0,timezone:''}).valid,false);});
